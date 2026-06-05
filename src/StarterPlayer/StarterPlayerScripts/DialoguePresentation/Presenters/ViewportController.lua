@@ -1,7 +1,3 @@
--- ViewportController
--- Owns viewport clones and nothing else
--- Instant NPC swap: only one NPC viewport clone exists at a time
-
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -10,65 +6,35 @@ local playerGui = player:WaitForChild("PlayerGui")
 
 local SpeakerRegistry = require(script.Parent.SpeakerRegistry)
 
--------------------------------------------------
--- Controller
--------------------------------------------------
-
 local ViewportController = {}
 ViewportController.__index = ViewportController
 
--------------------------------------------------
--- Internal state
--------------------------------------------------
-
 ViewportController._instance = nil
-
--- World model → viewport clone
 ViewportController._clonesByWorldModel = {}
-
--- Speaker name → viewport clone
 ViewportController._clonesBySpeaker = {}
-
--- Current active NPC speaker (ONLY ONE AT A TIME)
 ViewportController._currentNPCSpeaker = nil
-
 ViewportController._onNPCChanged = Instance.new("BindableEvent")
-
--------------------------------------------------
--- Construction
--------------------------------------------------
 
 function ViewportController.new()
 	local self = setmetatable({}, ViewportController)
 
-	-- GUI references (do NOT create GUI here)
 	self._gui = playerGui:WaitForChild("DialogueGui")
-
 	self._vpPlayer = self._gui:WaitForChild("ViewportPlayer")
 	self._vpNPC = self._gui:WaitForChild("ViewportChar")
-
 	self._vpPlayerWorld = self:_initViewport(self._vpPlayer)
 	self._vpNPCWorld = self:_initViewport(self._vpNPC)
-
 	self:_hideViewports()
 
 	return self
 end
 
--------------------------------------------------
--- Viewport setup (internal)
--------------------------------------------------
-
-function ViewportController:_initViewport(vp: ViewportFrame): WorldModel
+function ViewportController:_initViewport(vp)
 	vp.Visible = false
 	vp.BackgroundTransparency = 1
 	vp.BorderSizePixel = 0
 
-	-- Clear old instances defensively
 	for _, child in ipairs(vp:GetChildren()) do
-		if child:IsA("WorldModel") or child:IsA("Camera") then
-			child:Destroy()
-		end
+		if child:IsA("WorldModel") or child:IsA("Camera") then child:Destroy() end
 	end
 
 	local world = Instance.new("WorldModel")
@@ -83,11 +49,7 @@ function ViewportController:_initViewport(vp: ViewportFrame): WorldModel
 	return world
 end
 
--------------------------------------------------
--- Clone utilities
--------------------------------------------------
-
-local function prepareClone(model: Model): Model?
+local function prepareClone(model)
 	if not model then return nil end
 
 	local clone = model:Clone()
@@ -98,10 +60,8 @@ local function prepareClone(model: Model): Model?
 		return nil
 	end
 
-	local animator = humanoid:FindFirstChildOfClass("Animator")
-	if not animator then
-		animator = Instance.new("Animator")
-		animator.Parent = humanoid
+	if not humanoid:FindFirstChildOfClass("Animator") then
+		Instance.new("Animator").Parent = humanoid
 	end
 
 	for _, inst in ipairs(clone:GetDescendants()) do
@@ -115,10 +75,7 @@ local function prepareClone(model: Model): Model?
 		end
 	end
 
-	local root =
-		clone:FindFirstChild("HumanoidRootPart")
-		or clone:FindFirstChildWhichIsA("BasePart")
-
+	local root = clone:FindFirstChild("HumanoidRootPart") or clone:FindFirstChildWhichIsA("BasePart")
 	if not root then
 		warn("[Viewport] No root part found for:", model.Name)
 		return nil
@@ -126,7 +83,6 @@ local function prepareClone(model: Model): Model?
 
 	clone.PrimaryPart = root
 	root.Anchored = false
-
 	humanoid.PlatformStand = true
 	humanoid.AutoRotate = false
 	humanoid:ChangeState(Enum.HumanoidStateType.Physics)
@@ -134,26 +90,13 @@ local function prepareClone(model: Model): Model?
 	return clone
 end
 
--------------------------------------------------
--- Spawning (INSTANT SWAP)
--------------------------------------------------
+function ViewportController:_spawnForSpeaker(speakerName)
+	if not speakerName or speakerName == "Player" then return end
+	if speakerName == self._currentNPCSpeaker then return end
 
-function ViewportController:_spawnForSpeaker(speakerName: string)
-	if not speakerName then return end
-	if speakerName == "Player" then return end -- NPC viewport only
-
-	-- Same speaker → do nothing
-	if speakerName == self._currentNPCSpeaker then
-		return
-	end
-
-	-- Destroy previous NPC clone (hard swap)
 	if self._currentNPCSpeaker then
 		local oldClone = self._clonesBySpeaker[self._currentNPCSpeaker]
-		if oldClone then
-			oldClone:Destroy()
-		end
-
+		if oldClone then oldClone:Destroy() end
 		self._clonesBySpeaker[self._currentNPCSpeaker] = nil
 		self._clonesByWorldModel = {}
 	end
@@ -161,17 +104,13 @@ function ViewportController:_spawnForSpeaker(speakerName: string)
 	local worldModel = SpeakerRegistry[speakerName]
 	if not worldModel then return end
 
-	-- Optional viewport override
 	local viewportModel = worldModel
 	local overrideName = worldModel:GetAttribute("ViewportModel")
-
 	if overrideName then
 		local folder = ReplicatedStorage:FindFirstChild("ViewportCharacters")
 		if folder then
 			local override = folder:FindFirstChild(overrideName)
-			if override and override:IsA("Model") then
-				viewportModel = override
-			end
+			if override and override:IsA("Model") then viewportModel = override end
 		end
 	end
 
@@ -190,39 +129,22 @@ function ViewportController:_spawnForSpeaker(speakerName: string)
 	self:_showViewports()
 end
 
--------------------------------------------------
--- Camera framing (STATIC)
--------------------------------------------------
-
-local function orientModelToCamera(model: Model)
+local function orientModelToCamera(model)
 	if not model.PrimaryPart then return end
-
-	model:SetPrimaryPartCFrame(
-		CFrame.new(Vector3.zero) * CFrame.Angles(0, math.rad(200), 0)
-	)
+	model:SetPrimaryPartCFrame(CFrame.new(Vector3.zero) * CFrame.Angles(0, math.rad(200), 0))
 end
 
-function ViewportController:_frameModel(vp: ViewportFrame, model: Model)
+function ViewportController:_frameModel(vp, model)
 	local cam = vp.CurrentCamera
 	if not cam then return end
 
 	orientModelToCamera(model)
 
 	local cf, size = model:GetBoundingBox()
-	local focusOffset = Vector3.new(0, size.Y * 0.1, 0)
-	local focusPoint = cf.Position + focusOffset
+	local focusPoint = cf.Position + Vector3.new(0, size.Y * 0.1, 0)
 	local distance = math.max(size.Y, size.X) * 0.9
-
-	local camPosition =
-		focusPoint
-		+ Vector3.new(0, size.Y * 0.1, distance)
-
-	cam.CFrame = CFrame.new(camPosition, focusPoint)
+	cam.CFrame = CFrame.new(focusPoint + Vector3.new(0, size.Y * 0.1, distance), focusPoint)
 end
-
--------------------------------------------------
--- Visibility
--------------------------------------------------
 
 function ViewportController:_hideViewports()
 	self._vpPlayer.Visible = false
@@ -234,27 +156,15 @@ function ViewportController:_showViewports()
 	self._vpNPC.Visible = true
 end
 
--------------------------------------------------
--- Reset (MANDATORY)
--------------------------------------------------
-
 function ViewportController:_reset()
 	for _, clone in pairs(self._clonesBySpeaker) do
-		if clone then
-			clone:Destroy()
-		end
+		if clone then clone:Destroy() end
 	end
-
 	table.clear(self._clonesBySpeaker)
 	table.clear(self._clonesByWorldModel)
 	self._currentNPCSpeaker = nil
-
 	self:_hideViewports()
 end
-
--------------------------------------------------
--- Hub integration
--------------------------------------------------
 
 function ViewportController.init(hub)
 	local self = ViewportController.new()
@@ -262,35 +172,21 @@ function ViewportController.init(hub)
 
 	hub:onDialogueStart(function()
 		self:_reset()
-
 		local DialogueService = require(
-			player
-				:WaitForChild("PlayerScripts")
-				:WaitForChild("DialogueService")
+			player:WaitForChild("PlayerScripts"):WaitForChild("DialogueService")
 		)
-
 		local step = DialogueService:peek()
-		if step and step.speaker then
-			self:_spawnForSpeaker(step.speaker)
-		end
+		if step and step.speaker then self:_spawnForSpeaker(step.speaker) end
 	end)
 
 	hub:onStepEntered(function(step)
-		if step.speaker then
-			self:_spawnForSpeaker(step.speaker)
-		end
+		if step.speaker then self:_spawnForSpeaker(step.speaker) end
 	end)
 
-	hub:registerResetter(function()
-		self:_reset()
-	end)
+	hub:registerResetter(function() self:_reset() end)
 end
 
--------------------------------------------------
--- External API (READ-ONLY)
--------------------------------------------------
-
-function ViewportController.getViewportClone(worldModel: Model): Model?
+function ViewportController.getViewportClone(worldModel)
 	if not ViewportController._instance then return nil end
 	return ViewportController._instance._clonesByWorldModel[worldModel]
 end
@@ -298,6 +194,5 @@ end
 function ViewportController.onNPCChanged(callback)
 	return ViewportController._onNPCChanged.Event:Connect(callback)
 end
-
 
 return ViewportController

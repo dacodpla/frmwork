@@ -1,29 +1,13 @@
--- HeadPresenter
--- Dialogue-aware dynamic head override system with preload + restore
-
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local SpeakerRegistry = require(script.Parent.SpeakerRegistry)
 
 local HeadPresenter = {}
 
--------------------------------------------------
--- Assets
--------------------------------------------------
-
 local HeadsFolder = ReplicatedStorage:WaitForChild("DynamicHeads")
 
--- [headName] = Accessory
 local headPresets = {}
-
--------------------------------------------------
--- State
--------------------------------------------------
-
--- [Model] = originalAccessory (cloned)
 local originalHeads = {}
-
--------------------------------------------------
--- Preload
--------------------------------------------------
 
 local function preloadHeads()
 	for _, acc in ipairs(HeadsFolder:GetChildren()) do
@@ -32,10 +16,6 @@ local function preloadHeads()
 		end
 	end
 end
-
--------------------------------------------------
--- Utilities
--------------------------------------------------
 
 local function findDynamicHead(model)
 	for _, acc in ipairs(model:GetChildren()) do
@@ -48,16 +28,11 @@ local function findDynamicHead(model)
 	return nil
 end
 
--------------------------------------------------
--- Apply / Restore
--------------------------------------------------
-
 local function applyHead(model, headName)
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	local head = model:FindFirstChild("Head")
 	if not humanoid or not head then return end
 
-	-- Ensure attachment exists
 	if not head:FindFirstChild("FaceCenterAttachment") then
 		local att = Instance.new("Attachment")
 		att.Name = "FaceCenterAttachment"
@@ -65,7 +40,6 @@ local function applyHead(model, headName)
 		att.Parent = head
 	end
 
-	-- Save original
 	if not originalHeads[model] then
 		local existing = findDynamicHead(model)
 		if existing then
@@ -74,59 +48,35 @@ local function applyHead(model, headName)
 		end
 	else
 		local existing = findDynamicHead(model)
-		if existing then
-			existing:Destroy()
-		end
+		if existing then existing:Destroy() end
 	end
 
 	local preset = headPresets[headName or "default"]
 	if not preset then return end
-
-	local clone = preset:Clone()
-	clone.Parent = model
+	preset:Clone().Parent = model
 end
 
 local function restoreHead(model)
 	local humanoid = model:FindFirstChildOfClass("Humanoid")
 	if not humanoid then return end
-
 	local current = findDynamicHead(model)
-	if current then
-		current:Destroy()
-	end
-
+	if current then current:Destroy() end
 	local original = originalHeads[model]
-	if original then
-		humanoid:AddAccessory(original:Clone())
-	end
-
+	if original then humanoid:AddAccessory(original:Clone()) end
 	originalHeads[model] = nil
 end
-
--------------------------------------------------
--- Public API
--------------------------------------------------
 
 function HeadPresenter.init(hub)
 	preloadHeads()
 
 	hub:onStepEntered(function(step)
-		if not step.speaker then return end
-		if not step.present or not step.present.head then return end
-
-		local SpeakerRegistry = require(script.Parent.SpeakerRegistry)
-
+		if not step.speaker or not step.present or not step.present.head then return end
 		local model = SpeakerRegistry[step.speaker]
-		if not model then return end
-
-
-		applyHead(model, step.present.head)
+		if model then applyHead(model, step.present.head) end
 	end)
 
 	hub:registerResetter(function()
-		for model, _ in pairs(originalHeads) do
-			restoreHead(model)
-		end
+		for model in pairs(originalHeads) do restoreHead(model) end
 	end)
 end
 
