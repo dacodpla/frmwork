@@ -1,0 +1,522 @@
+================================================================
+  CLUB OF CONFESSIONS — SYSTEMS DOCUMENT
+  Working Title | Roblox | Dialogue/VN Hybrid
+================================================================
+
+----------------------------------------------------------------
+  OVERVIEW
+----------------------------------------------------------------
+
+Club of Confessions is a branching romance story set in the
+fictional Verizia Special Administrative Region. It is a hybrid
+between a visual novel and a Persona-style life sim — the player
+moves freely through the world, but the visual novel layer tells
+the story and reacts to everything they do.
+
+Core fantasy: a story that notices who you are.
+
+Story spans three school years at Alpenweiss Academy,
+ending at graduation.
+
+
+----------------------------------------------------------------
+  CORE GAMEPLAY LOOP
+----------------------------------------------------------------
+
+The game alternates between three chapter types:
+
+1. FREE CHAPTERS (Persona-style)
+   The player has a limited number of days before the
+   next story beat. How they spend each day is a genuine
+   choice with tradeoffs. Time spent with one character
+   deepens that relationship; time not spent elsewhere
+   has a cost.
+
+   Activities: visiting locations, buying things, spending
+   time with club members outside the club, exploring
+   Verizia. Each free chapter closes with a scene that
+   always fires regardless of what the player did —
+   a club meeting, an event, something that happens no
+   matter what. What changes is who the player arrives as.
+
+2. EVENT CHAPTERS (Visual novel style)
+   No free time. Purely story-driven. Direct choices
+   that matter. Confessions, confrontations, turning
+   points. The heavy emotional work happens here.
+
+3. QUIET CHAPTERS
+   Slower. One or two scenes. No time pressure. Breathing
+   room after something heavy. The story checks in
+   rather than pushing forward.
+
+The variation between modes makes each type feel distinct.
+The time pressure of free chapters is meaningful specifically
+because it isn't constant.
+
+
+----------------------------------------------------------------
+  STORY STRUCTURE — THREE YEARS
+----------------------------------------------------------------
+
+YEAR ONE — ARRIVAL
+Heavy free roam, exploratory. The club forms. Characters
+introduced. The world is new and slightly foreign.
+Year one ends when Verizia stops feeling foreign and
+starts feeling like something.
+
+Year one is the romance determinator. Invisible tracking
+across free roam and event chapters determines which
+route opens in year two. The player never sees a score.
+They just live inside their choices.
+
+Year one complication: Something on the board causes
+real harm or drama at school. The student council —
+led by Livia — uses it as grounds to threaten shutdown.
+The club has to defend what it does before it's fully
+figured out what it does. The council's position is
+not without merit. The club cannot simply dismiss it.
+
+YEAR TWO — DEEPENING
+More event chapters, less free roam. Relationships
+complicated. The club exists under scrutiny — one
+wrong move and it's over. Sebastian breaks off from
+the group. Aiko enters as a presence in Renn's class.
+The player is no longer wandering — they're choosing.
+
+Year two complication: Something fractures the group
+internally. Sebastian's anger at Elena finally breaks
+open. The real reason comes out — not by choice —
+and the club has to absorb it.
+
+YEAR THREE — RESOLUTION
+Mostly event and quiet chapters. Story converging.
+Free roam limited. Mystery investigation active.
+Romance confession chapter fires. Graduation.
+End of game stats screen.
+
+Year three complication: Something personal to Renn.
+The scholarship, possibly — a reason to leave Verizia
+before graduation. The relationships built suddenly
+have a deadline nobody knew about.
+
+CHAPTER COUNT (approximate):
+  Year one:   6-8 chapters
+  Year two:   6-8 chapters
+  Year three: 5-6 chapters
+  Total:      17-22 chapters
+
+The ratio of free roam to event chapters shifts across
+years — year one is open, year three is inevitable.
+This mirrors Renn's arc from foreign to belonging.
+
+
+----------------------------------------------------------------
+  MAIN PLOT
+----------------------------------------------------------------
+
+Renn builds something real. Someone tries to take it
+away. The club fights to survive. In the process,
+everyone in it becomes more themselves.
+
+The romance is the personal layer underneath that
+public fight. The central question of the main plot:
+what does it mean to give people a space to be honest,
+and what responsibility comes with that?
+
+This question connects to every character's arc. All
+four main characters are people who hide things. The
+board is asking the school to stop hiding. The tension
+writes itself.
+
+CENTRAL MYSTERY:
+Early in the game, an anonymous message appears on
+the board:
+
+  "To the [player gender] that runs this board —
+   you're kind of cute."
+
+The club investigates. The thread runs through the
+entire game — never fully resolved until the ending.
+The investigation serves double duty: main story
+thread AND a reason to spend time with all four
+club members and deepen relationships naturally.
+
+
+----------------------------------------------------------------
+  ROMANCE SYSTEM
+----------------------------------------------------------------
+
+There is no visible affection meter.
+
+The game quietly tracks which character the player
+spends the most time with — through free roam
+activities, choices in shared scenes, and whose
+company they seek out. The player never sees a number.
+They just live inside their choices.
+
+Year one is the determinator. The tracking across
+year one's free roam and event chapters determines
+which route opens in year two. Near the end of the
+game, a confession chapter seals it. The player
+realizes they've been falling for someone without
+being told to.
+
+AIKO EXCEPTION:
+  Aiko (Aiden Morel) has no affection score. She is
+  not tracked the same way. Her ending only rolls out
+  if the player has zero or near-zero points for all
+  four main characters by end of year one.
+
+  She is not a consolation prize — she is a different
+  kind of story for a different kind of player. The
+  player who spent three years living in Verizia
+  without pursuing anyone, and then something snuck
+  up on them.
+
+  If the player IS on a main route: Aiko still appears,
+  still tries once, gets gently shut down, recedes.
+  One scene. Funny, not dramatic.
+
+HOME VISITS:
+  Each main character has a home visit scene planned.
+  These are the scenes where the armor comes off — or
+  more precisely, where the player sees why the armor
+  exists. Each character's home tells the player
+  something the club room never could.
+
+
+----------------------------------------------------------------
+  ROUTE STRUCTURE — SHARED SPINE / BRANCHING LIMBS
+----------------------------------------------------------------
+
+The story is not written four times. It has a shared
+spine with branching limbs.
+
+THE SPINE: The main story that happens regardless of
+route — the club, the complications, the mystery,
+the year structure. Written once. Every player
+experiences it.
+
+THE LIMBS: Route-specific content — scenes that only
+exist if the player is on a particular path. The
+pizzeria visit, home visits, confession scenes,
+romance-specific quiet chapters. Written per character
+but not rewriting the whole story.
+
+In practice: a chapter might open the same way for
+every player, branch for the route-specific scene,
+then converge back to the spine for the ending beat.
+
+The flags do the routing automatically. The romance
+tracking from year one reads at the start of year two
+and serves the right limbs at the right moments.
+
+
+----------------------------------------------------------------
+  PLAYER INTERACTION PHILOSOPHY
+----------------------------------------------------------------
+
+Renn should always feel active. Not every scene
+requires a branching story choice, but every scene
+requires a moment of input that makes the player
+feel present rather than watching.
+
+INTERACTION TYPES:
+
+  DIALOGUE CHOICES
+  Standard. Player selects how Renn responds.
+  Three options as default. Avoid binary choices
+  except for high-stakes emotional moments.
+
+  ENVIRONMENTAL INTERACTIONS
+  Clickable objects in the scene before a conversation
+  fires. Sets tone, reveals small details, gives the
+  player agency before dialogue begins.
+  Example: the three interactable points in Elena's
+  confession scene — candy plate, corkboard, window.
+
+  OBSERVATION CHOICES
+  Player chooses what to notice or focus on. Story
+  acknowledges it. Example: during Elena's home visit,
+  what Renn pays attention to changes what Renn carries
+  out of the scene.
+
+  TIMED RESPONSES
+  A beat where the player acts or doesn't before the
+  moment passes. Used sparingly for emotionally charged
+  scenes.
+
+  MOVEMENT AS CHOICE
+  Simply walking somewhere, arriving somewhere. Low
+  interaction but the player feels like they did
+  something.
+
+DELIBERATE OMISSION:
+  No physical approach systems. Controlling Renn's
+  position during emotional scenes breaks flow and
+  makes the player think about controls instead of
+  the moment. Proximity and distance are expressed
+  through dialogue selection, not movement.
+
+
+----------------------------------------------------------------
+  FLAGS AND TRACKING SYSTEM
+----------------------------------------------------------------
+
+Two categories of tracked state:
+
+SYSTEMIC FLAGS
+  Relationship scores, general affection, time spent
+  with characters. These handle the broad arc of each
+  relationship and determine route activation at the
+  start of year two.
+
+  Affection_Mira
+  Affection_Kai
+  Affection_Sebastian
+  Affection_Elena
+
+SPECIFIC FLAGS
+  Named world actions. Binary records of specific
+  things the player did or didn't do. Not scores.
+  These are what make the world feel reactive.
+  A relationship score tells you how much.
+  A specific flag tells you what, exactly.
+
+  Current specific flags established:
+
+  Visited_BasiliosPizzeria
+    Findable through rumors in free roam. Changes
+    Sebastian's behavior in subsequent scenes.
+    Miss state: he goes to the club room and Renn
+    doesn't know this side of him yet.
+
+  Visited_AssemblyWithKai
+    The hobby store trip. Requires Renn to notice
+    the catalog and follow up.
+    Miss state: Kai goes alone. The frame kit is
+    still there.
+
+  Read_AnonymousPost
+    Sebastian reads Elena's post over Kai's shoulder.
+    Suspicion begins. Carries across subsequent
+    chapters without immediate resolution.
+
+  Watched_Anime
+    Set during free roam. Changes Renn and Kai's
+    dynamic in relevant scenes — shared reference
+    vs genuine curiosity. Both versions written.
+
+  ElenaConfession_Approach
+    Tracks how Renn opened the confession. Elena
+    carries this into subsequent scenes.
+
+  ElenaConfession_Closing
+    Tracks Renn's final response before Elena leaves.
+    Sets tone for the relationship going forward.
+
+  Noticed_Room14C
+    Renn finds the door during the school free day.
+    Does not know why it matters yet.
+
+  Noticed_ClubBoard
+    Renn sees the club registration board during
+    the school free day.
+
+  Received_OrientationPacket
+    Given by Livia during the school free day.
+    Unlocks club application awareness.
+
+  Met_Livia / Met_Jules / Met_Gus
+    Optional encounters during the school free day.
+
+  Heard_TeacherArgument
+    Optional encounter during the school free day.
+
+  Renn_WatchedTheMorning
+    Optional — Renn looks out the window on the
+    first morning. Atmospheric only.
+
+AIKO FLAGS
+  Aiko has no affection score. Instead she has memory
+  flags — specific moments she references in the ending
+  confession. These fire passively as the player goes
+  through years two and three. The ending scene is
+  built from whatever fired.
+
+ITEMS AND INVENTORY
+  Handled implicitly through specific flags rather
+  than an explicit inventory system. The player doesn't
+  "use" an item — they take an action in the world,
+  a flag is set, and the story reads it when relevant.
+
+
+----------------------------------------------------------------
+  WORLD FEEDS BACK INTO STORY
+----------------------------------------------------------------
+
+This is the core design philosophy.
+
+Whatever the player does in the free-roam world —
+visiting locations, buying items, attending events,
+spending time with characters — the story notices
+and acknowledges it. Always. Both branches are written:
+the player who acted, and the player who didn't.
+
+Miss states are bittersweet, not punishing. The player
+who didn't find the pizzeria gets a different
+relationship with Sebastian — not a lesser one.
+
+PRINCIPLE: Only plant seeds the player would naturally
+remember. The payoff should feel personal, not like
+a checklist item. The reveal should feel like a
+surprise that the story noticed.
+
+EXAMPLE:
+  Mira mentions offhand that she likes the chocolate
+  from a specific shop in the market district. In the
+  following free chapter, the player can find the shop
+  and buy it. Later:
+  - Bought it: Mira's scene changes. She notices.
+    She doesn't make it a big moment — which makes
+    it bigger.
+  - Didn't buy it: The scene still happens, but
+    with a small wistfulness. Not a failure state.
+    Bittersweet rather than warm.
+
+Basilio's Pizzeria is the primary example at full
+depth — the player must follow rumors, explore the
+old commercial district, find it themselves. The
+story never points to it directly.
+
+
+----------------------------------------------------------------
+  TECHNICAL STRUCTURE
+----------------------------------------------------------------
+
+PLACE SYSTEM:
+  One main menu place. Each chapter is its own
+  separate Roblox place. After completing a chapter,
+  the player returns to the main menu. The main menu
+  reads save state and gates chapter access — a
+  chapter's place ID is only accessible once the
+  datastore confirms the prior chapter is complete.
+
+  The main menu is purely functional. No mid-game
+  stat display. Chapter select only.
+
+STATE PERSISTENCE:
+  All flags and relationship tracking are saved to
+  DataStoreService at the end of each chapter and
+  loaded at the start of the next. The datastore
+  is the only thread of continuity between places.
+  Every flag must be written reliably at chapter end.
+
+END OF GAME STATS:
+  After the story closes. Which flags fired. Who
+  Renn ended up closest to. Key moments caught or
+  missed. A short character note for each club member
+  reflecting how that relationship ended.
+  Not a score. A reflection.
+  Fits the core fantasy: a story that noticed who
+  you were.
+
+DELIVERY SYSTEMS:
+  Two ways story is delivered:
+
+  INTERACT FOR DIALOGUE
+  Player approaches a character or object and triggers
+  ambient dialogue. No choreography. Low cost. Used
+  for Aiko's year one presence, background character
+  interactions, optional world content.
+
+  FULL SCENES
+  Scripted, choreographed, with camera work, music,
+  and choices that matter. Used for all major story
+  beats, route-specific scenes, and chapter events.
+  These are the VN layer of the hybrid.
+
+  Aiko exists almost entirely in the first system
+  until the ending, which uses the second.
+
+
+----------------------------------------------------------------
+  AUTHORING TOOLS (NECESSARY)
+----------------------------------------------------------------
+
+For the dialogue/VN layer:
+
+  - Dialogue, speaker, typewriter — core
+  - Face/expression changes
+  - Music fade in/out, track switching
+  - Camera — static shots and scripted waypoint movement
+  - Choices with conditions
+  - Flags and stats (systemic and specific)
+  - Labels and jumps — loops and branches within scenes
+  - Include/fragments — reusable pieces across chapters
+  - Time skip presentation — visual/audio
+  - Scripted NPC movement to waypoints (walking scenes)
+  - Screen effects — fade, flash (emotional punctuation)
+  - Lighting/atmosphere changes (time of day, indoor/outdoor)
+  - Item/inventory flag checks
+
+Deliberate omissions:
+  - Dynamic NPC follow (scripted waypoints instead)
+  - Granular per-line typewriter speed (set globally)
+  - Per-line SFX triggers (used sparingly)
+  - Physical approach/proximity systems
+
+
+----------------------------------------------------------------
+  THINGS WORTH BUILDING (NOT YET DESIGNED)
+----------------------------------------------------------------
+
+  - The boarding house as emotional anchor across
+    chapters. Helen as recurring quiet presence.
+
+  - Recurring anonymous board voices across chapters
+    — students recognizable by writing style, never
+    met in person. The board as a living thing.
+
+  - One public Verizian event per year — festival,
+    market night, tech expo — changing the city's
+    texture during free roam.
+
+  - Sebastian's home scene with his father Ernst.
+    Ernst doesn't know anything is wrong.
+    That's the point.
+
+  - The quiet chapter between Elena's confession and
+    home visit — the unnamed in-between period.
+
+  - Livia's full arc as antagonist. Her position has
+    legitimate merit. She is not just an obstacle.
+
+  - Gus as a recurring background presence across
+    years. A photographer who sees things.
+
+  - The student council as an institution with its
+    own internal dynamics beyond Livia.
+
+
+----------------------------------------------------------------
+  TONE NOTES — SYSTEMS
+----------------------------------------------------------------
+
+The story always notices. Both branches are written.
+Miss states are bittersweet, not punishing.
+
+Chapter endings should leave the player reflective,
+not anxious. The free-roam window is a question to
+live inside, not a countdown to survive.
+
+The player builds a personality through accumulated
+small choices, not a single defining decision.
+
+Year one should feel open. Year three should feel
+inevitable. The shift between them is the arc.
+
+
+================================================================
+  END OF DOCUMENT — SYSTEMS DOCUMENT v1
+================================================================

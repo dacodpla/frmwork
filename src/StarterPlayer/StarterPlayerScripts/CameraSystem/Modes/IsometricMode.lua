@@ -1,0 +1,98 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local SoundService = game:GetService("SoundService")
+
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+
+local FocusMode = {}
+FocusMode.__index = FocusMode
+
+local CONFIG = {
+	DefaultZoom = 90,
+	FieldOfView = 10,
+	FocusLerp = 0.07,
+}
+
+local zoomValue = Instance.new("NumberValue")
+zoomValue.Value = CONFIG.DefaultZoom
+
+local renderConnection = nil
+local currentFocusPosition = nil
+local active = false
+
+local function getFocusModel()
+	return _G.CameraFocusTarget or player.Character
+end
+
+local function startRenderLoop()
+	renderConnection = RunService.RenderStepped:Connect(function()
+		camera.CameraType = Enum.CameraType.Scriptable
+		camera.FieldOfView = CONFIG.FieldOfView
+
+		local focusModel = getFocusModel()
+		if not focusModel then return end
+
+		local head = focusModel:FindFirstChild("Head")
+		if not head then return end
+
+		local targetPos = head.Position
+		SoundService:SetListener(Enum.ListenerType.ObjectCFrame, head)
+
+		currentFocusPosition = currentFocusPosition
+			and currentFocusPosition:Lerp(targetPos, CONFIG.FocusLerp)
+			or targetPos
+
+		local zoom = zoomValue.Value
+		local camPos = Vector3.new(
+			currentFocusPosition.X + zoom,
+			currentFocusPosition.Y + zoom,
+			currentFocusPosition.Z + zoom
+		)
+		camera.CFrame = CFrame.new(camPos, currentFocusPosition)
+	end)
+end
+
+local function stopRenderLoop()
+	if renderConnection then
+		renderConnection:Disconnect()
+		renderConnection = nil
+	end
+end
+
+function FocusMode:Activate()
+	if active then return end
+	active = true
+	currentFocusPosition = nil
+	startRenderLoop()
+end
+
+function FocusMode:Deactivate()
+	if not active then return end
+	active = false
+	stopRenderLoop()
+end
+
+function FocusMode:IsContinuous()
+	return true
+end
+
+function FocusMode:GetCurrentCFrame()
+	return camera.CFrame
+end
+
+function FocusMode:ZoomTo(distance, duration)
+	TweenService:Create(
+		zoomValue,
+		TweenInfo.new(duration, Enum.EasingStyle.Sine, Enum.EasingDirection.Out),
+		{ Value = distance }
+	):Play()
+end
+
+function FocusMode:ResetFocus()
+	_G.CameraFocusTarget = nil
+	currentFocusPosition = nil
+end
+
+return FocusMode
